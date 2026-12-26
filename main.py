@@ -44,13 +44,13 @@ X_train, X_test, y_train, y_test, scaler = preprocess_data(X, y)
 #     print(f"C={c}, Accuracy={accuracy:.4f}")
 
 
-# Навчання найкращих моделей
-rf_model = train_random_forest(X_train, y_train, n_estimators=50)
-lr_model = train_logistic_regression(X_train, y_train, C=1)
-
-# Отримання прогнозів
-rf_predictions = rf_model.predict(X_test)
-lr_predictions = lr_model.predict(X_test)
+# # Навчання найкращих моделей
+# rf_model = train_random_forest(X_train, y_train, n_estimators=50)
+# lr_model = train_logistic_regression(X_train, y_train, C=1)
+#
+# # Отримання прогнозів
+# rf_predictions = rf_model.predict(X_test)
+# lr_predictions = lr_model.predict(X_test)
 
 
 # # Оцінювання Random Forest
@@ -173,14 +173,16 @@ lr_predictions = lr_model.predict(X_test)
 # plt.grid(True)
 # plt.show()
 
-# Створення папки для моделей, якщо її ще немає
-os.makedirs("models", exist_ok=True)
+# # Створення папки для моделей, якщо її ще немає
+# os.makedirs("models", exist_ok=True)
+#
+# # Збереження моделі разом зі StandardScaler
+# with open("models/model.pkl", "wb") as file:
+#     pickle.dump({
+#         "model": lr_model,
+#         "scaler": scaler
+#     }, file)
+#
+# print("Модель успішно збережено!")
 
-# Збереження моделі разом зі StandardScaler
-with open("models/model.pkl", "wb") as file:
-    pickle.dump({
-        "model": lr_model,
-        "scaler": scaler
-    }, file)
 
-print("Модель успішно збережено!")
